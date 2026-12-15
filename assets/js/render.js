@@ -209,6 +209,33 @@ function skillsSection(cv) {
   );
 }
 
+function learningSection(cv) {
+  if (!cv.learning.length) return null;
+  return h(
+    'section',
+    { class: 'section wrap', id: 'now', 'aria-labelledby': 'now-title' },
+    h('div', { class: 'section-head' }, heading('now-title', 'Now learning', '$ tail -f ')),
+    h(
+      'ul',
+      { class: 'now' },
+      cv.learning.map((item) => {
+        const url = safeUrl(item.url);
+        return h(
+          'li',
+          { class: 'now-item' },
+          h('span', { class: 'live', 'aria-hidden': 'true' }),
+          h(
+            'div',
+            {},
+            h('h3', {}, url ? h('a', { href: url, text: item.name }) : item.name),
+            item.summary && h('p', { text: item.summary }),
+          ),
+        );
+      }),
+    ),
+  );
+}
+
 function contactSection(cv) {
   const { email } = cv.basics;
   const links = contactLinks(cv.basics).filter((l) => !l.href.startsWith('mailto:'));
@@ -238,7 +265,7 @@ export function renderSite(cv) {
   if (description) description.content = cv.basics.summary || cv.basics.label;
 
   const main = document.getElementById('main');
-  main.replaceChildren(...[hero(cv), logSection(cv), skillsSection(cv), contactSection(cv)].filter(Boolean));
+  main.replaceChildren(...[hero(cv), logSection(cv), skillsSection(cv), learningSection(cv), contactSection(cv)].filter(Boolean));
   main.classList.remove('is-loading');
 
   const source = safeUrl(cv.meta.source);

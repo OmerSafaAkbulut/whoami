@@ -18,7 +18,7 @@ You can also try your file without forking: open the site, choose **Use your fil
 
 ### The data file
 
-The format is [JSON Resume](https://jsonresume.org/schema) written as YAML, with two extra lists: `training`, for courses and platforms that are not certificates, and `exams`, for test scores. Dates are `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; leave `endDate` out for something ongoing. Projects keep the order you write them in when the Projects filter is on and in the PDF, so put the strongest first.
+The format is [JSON Resume](https://jsonresume.org/schema) written as YAML, with three extra lists: `training`, for courses and platforms that are not certificates, `exams`, for test scores, and `learning`, for what you are working on right now. Dates are `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; leave `endDate` out for something ongoing. Projects keep the order you write them in when the Projects filter is on and in the PDF, so put the strongest first.
 
 ### Phone number and address
 

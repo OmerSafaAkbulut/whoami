@@ -179,6 +179,11 @@
   color: var(--muted);
 }
 
+[data-mode='red'] .now-item {
+  border-radius: 0;
+  background: transparent;
+}
+
 [data-mode='red'] .chip {
   text-transform: lowercase;
 }

@@ -138,6 +138,9 @@ function normalize(data) {
     certificates: list(data.certificates),
     awards: list(data.awards),
     exams: list(data.exams),
+    learning: list(data.learning)
+      .map((l) => ({ name: str(l.name), summary: str(l.summary), url: str(l.url) }))
+      .filter((l) => l.name),
     skills: list(data.skills)
       .map((s) => ({ name: str(s.name), keywords: words(s.keywords) }))
       .filter((s) => s.name || s.keywords.length),

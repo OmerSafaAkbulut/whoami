@@ -81,6 +81,10 @@ exams:
     date: "2025-06"
     score: overall 7.5
 
+learning:
+  - name: Malware analysis basics
+    summary: Reading through a beginner course and practising in a lab.
+
 skills:
   - name: Security
     keywords: [SIEM, Wireshark, Incident response]

@@ -112,9 +112,14 @@ exams:
   - name: YKS university entrance exam
     score: ranked 3,156th nationally
   - name: KPSS civil service exam
-    score: "P3 78.61, ranked 106,476th of 1,559,934"
+    score: P3 78.61
   - name: YDS English exam
     score: 87.5 out of 100
+
+# What you are working on right now. Shown as a live list; leave it out to hide the section.
+learning:
+  - name: Cyber Security 101
+    summary: Working through TryHackMe's Cyber Security 101 path, then moving on to red teaming.
 
 skills:
   - name: Programming
