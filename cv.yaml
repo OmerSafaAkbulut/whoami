@@ -1,0 +1,139 @@
+# Everything on the site and in the PDF comes from this file.
+# Format: JSON Resume (https://jsonresume.org/schema) plus a `training` list.
+# Dates: "YYYY", "YYYY-MM" or "YYYY-MM-DD". Leave endDate out for ongoing work.
+# Phone and home address do not go here. The PDF dialog asks for them.
+
+basics:
+  name: Ömer Safa Akbulut
+  label: Computer engineering student focused on cyber security
+  status: Open to junior security roles
+  summary: >-
+    Final-year computer engineering student at Yıldız Technical University,
+    graduating in January 2027. At Beko I ran penetration tests on the
+    company's own web applications and worked with AI-assisted pentesting
+    tools. Before that I built a CI pipeline at Ford Otosan and trained deep
+    learning models at İTÜ UHUZAM. Strong in C and C++, and I care about code
+    that is clean and readable, not only working.
+  email: omersafaakbulut@gmail.com
+  location:
+    city: Istanbul
+    countryCode: TR
+  profiles:
+    - network: GitHub
+      username: OmerSafaAkbulut
+      url: https://github.com/OmerSafaAkbulut
+    - network: LinkedIn
+      username: ömer-safa-akbulut-565343297
+      url: https://www.linkedin.com/in/%C3%B6mer-safa-akbulut-565343297
+
+work:
+  - name: Beko Corporation
+    position: Cyber Security Intern
+    location: Istanbul (hybrid)
+    startDate: "2026-08"
+    endDate: "2026-10"
+    highlights:
+      - Ran penetration tests against the company's own web applications, with a red team focus.
+      - Configured and tried out AI-assisted pentesting tools, including Strix.
+      - Took training from the red team, blue team and information security teams.
+    keywords: [Strix, Linux]
+  - name: Ford Otosan
+    position: DevOps Intern
+    location: Istanbul
+    startDate: "2026-06"
+    endDate: "2026-07"
+    summary: >-
+      Built a pipeline that packages electronic control unit (ECU) software
+      to SWDC standards and delivers it to Artifactory automatically.
+    highlights:
+      - Discovered and classified CI outputs and generated package manifests.
+      - Added checksum, JSON Schema validation and fail-fast checks.
+    keywords: [GitHub Actions, Python, Bash, JFrog CLI, JSON Schema]
+  - name: İTÜ UHUZAM
+    position: Research and Development Intern
+    startDate: "2025-07"
+    endDate: "2025-08"
+    highlights:
+      - Trained and compared six models on EuroSAT Sentinel-2 images to classify land use (ResNet18, ResNet50, DenseNet121, VGG16, MobileNetV2 and a baseline CNN).
+      - Worked on estimating building height from SAR satellite images as a cheaper alternative to current methods, including building segmentation from optical images to improve accuracy.
+    keywords: [Python, PyTorch, Remote sensing]
+
+# Strongest first. The Projects filter and the PDF keep this order.
+projects:
+  - name: Disease detection from chest X-rays
+    entity: Yıldız Technical University
+    description: >-
+      Trained six models to detect disease in lung X-ray images, compared them
+      in a written paper and built a web interface that serves the optimised models
+      (ResNet50V2, EfficientNetV2S, CheXNet, CoroNet, ViT-B/16 and ViT-B/32).
+    keywords: [Python, TensorFlow, Flask]
+  - name: Beko Ideathon and Hackathon
+    entity: Beko
+    description: >-
+      Took part in both events with a team. At the ideathon we built an AI agent
+      with Microsoft Copilot Studio.
+    keywords: [Microsoft Copilot Studio]
+  - name: Social media platform
+    entity: Yıldız Technical University
+    description: >-
+      Managed a team of five for the Systems Analysis and Design course.
+      Communities, posts, following and profile pages.
+    keywords: [Java Spring, Next.js, React, PostgreSQL]
+  - name: Local AI agents
+    entity: Personal project
+    description: >-
+      Set up AI agents on my own computer with Qwen models for my own tasks,
+      and added a Gemma model to a game I am building.
+    keywords: [Qwen, Gemma]
+  - name: Neighbourhood item sharing system
+    entity: Yıldız Technical University
+    description: Item sharing system built for the Databases course.
+    keywords: [Python, Flask, PostgreSQL]
+  - name: Torpil
+    entity: SkyLab Game Jam
+    description: Game made in Unity at the Yıldız Technical University SkyLab club's game jam, with models drawn in Blender.
+    keywords: [Unity, C#, Blender]
+
+education:
+  - institution: Yıldız Technical University
+    area: Computer Engineering (30% English)
+    studyType: BSc
+    startDate: "2023-10"
+    endDate: "2027-01"
+    score: GPA 3.60/4.00
+
+training:
+  - name: TryHackMe
+    summary: Hands-on security labs.
+  - name: Siber Vatan
+    summary: National cyber security training program run by the Turkish state (Türkiye Siber Vatan Programı).
+
+exams:
+  - name: YKS university entrance exam
+    score: ranked 3,156th nationally
+  - name: KPSS civil service exam
+    score: "P3 78.61, ranked 106,476th of 1,559,934"
+  - name: YDS English exam
+    score: 87.5 out of 100
+
+skills:
+  - name: Programming
+    keywords: [C, C++, C#, Java, Python, JavaScript, SQL]
+  - name: Security and systems
+    keywords: [Penetration testing, Burp Suite, Strix, Linux]
+  - name: DevOps
+    keywords: [Git, GitHub Actions, CI/CD, Bash, Artifactory]
+  - name: AI and data
+    keywords: [PyTorch, TensorFlow, Image processing, Image generation, LLM agents, Microsoft Copilot Studio]
+  - name: Web and games
+    keywords: [Next.js, PostgreSQL, Unity]
+
+languages:
+  - language: Turkish
+    fluency: Native
+  - language: English
+    fluency: Advanced, YDS 87.5
+
+meta:
+  lastModified: "2026-12-15"
+  source: https://github.com/OmerSafaAkbulut/whoami

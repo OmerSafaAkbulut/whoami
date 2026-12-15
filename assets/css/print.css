@@ -1,0 +1,148 @@
+@media screen {
+  .print-cv {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body > :not(.print-cv),
+  body::after {
+    display: none !important;
+  }
+
+  .print-cv {
+    display: block;
+    padding: 13mm 17mm 12mm;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: #111;
+    font: 400 9.75pt/1.42 'Red Hat Text', Arial, Helvetica, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-cv .p-top {
+    padding-bottom: 7pt;
+    border-bottom: 1.25pt solid #111;
+  }
+
+  .print-cv h1 {
+    font-size: 21pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .print-cv .p-label {
+    margin-top: 2pt;
+    font-size: 11pt;
+    color: #333;
+  }
+
+  .print-cv .p-contact {
+    margin-top: 3pt;
+    font-size: 9pt;
+    color: #333;
+  }
+
+  .print-cv .p-contact + .p-contact {
+    margin-top: 1pt;
+  }
+
+  .print-cv .p-contact > * {
+    white-space: nowrap;
+  }
+
+  .print-cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .print-cv h2 {
+    margin: 10pt 0 4pt;
+    padding-bottom: 1.5pt;
+    border-bottom: 0.5pt solid #999;
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+
+  .print-cv .p-item + .p-item {
+    margin-top: 6pt;
+  }
+
+  .print-cv .p-item {
+    break-inside: avoid;
+  }
+
+  .print-cv .p-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12pt;
+  }
+
+  .print-cv .p-what {
+    font-weight: 600;
+  }
+
+  .print-cv .p-date {
+    flex: none;
+    font-size: 9pt;
+    color: #444;
+  }
+
+  .print-cv .p-sub {
+    font-size: 9pt;
+    font-style: italic;
+    color: #444;
+  }
+
+  .print-cv .p-item > p:not(.p-head, .p-sub, .p-tools) {
+    margin-top: 1pt;
+  }
+
+  .print-cv ul {
+    margin: 1.5pt 0 0;
+    padding-left: 12pt;
+    list-style: disc;
+  }
+
+  .print-cv li {
+    padding-left: 1pt;
+  }
+
+  .print-cv li + li {
+    margin-top: 0.5pt;
+  }
+
+  .print-cv .p-tools {
+    margin-top: 1.5pt;
+    font-size: 8.75pt;
+    color: #444;
+  }
+
+  .print-cv .p-line + .p-line {
+    margin-top: 2pt;
+  }
+
+  .print-cv .p-section > p + p {
+    margin-top: 1.5pt;
+  }
+
+  .print-cv strong {
+    font-weight: 600;
+  }
+}

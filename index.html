@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-mode="blue">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>CV</title>
+    <meta name="description" content="Curriculum vitae" />
+    <meta name="theme-color" content="#F3F5F8" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/red-hat-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="prefetch" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/site.css" />
+    <link rel="stylesheet" href="assets/css/red.css" />
+    <link rel="stylesheet" href="assets/css/print.css" />
+    <script src="assets/js/theme-init.js"></script>
+    <script type="module" src="assets/js/main.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="bar">
+      <div class="bar-inner wrap">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="live" aria-hidden="true"></span>
+          <span>whoami</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#log">Activity</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="actions">
+          <div class="mode" role="group" aria-label="Theme">
+            <button type="button" data-set-mode="blue" aria-pressed="true" title="Blue team: light, SOC style">
+              <span class="swatch" aria-hidden="true"></span>Blue
+            </button>
+            <button type="button" data-set-mode="red" aria-pressed="false" title="Red team: dark terminal">
+              <span class="swatch" aria-hidden="true"></span>Red
+            </button>
+          </div>
+          <button class="btn" type="button" data-pdf>PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner" id="preview-banner" hidden>
+      <div class="wrap banner-inner">
+        <p>Previewing <strong data-file></strong>. It stays in this browser.</p>
+        <div class="banner-actions">
+          <button class="btn" type="button" data-pdf>PDF</button>
+          <button class="btn" type="button" data-restore>Back to the original</button>
+        </div>
+      </div>
+    </div>
+
+    <main id="main" class="is-loading" tabindex="-1">
+      <noscript>
+        <p class="wrap noscript">This CV is rendered with JavaScript. The raw data is in <a href="cv.yaml">cv.yaml</a>.</p>
+      </noscript>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="template">
+          <div>
+            <h2>Use it for your own CV</h2>
+            <p>The code is open. Load your own YAML or JSON to see your CV in this layout and export it as a PDF. Your file stays in your browser and is not uploaded anywhere.</p>
+          </div>
+          <div class="template-actions">
+            <button class="btn" type="button" data-upload>Use your file</button>
+            <a class="btn" href="cv.template.yaml" download>Download template</a>
+            <a class="btn" id="source-link" href="#" hidden>Source on GitHub</a>
+          </div>
+          <input id="upload-input" type="file" accept=".yaml,.yml,.json,application/json,text/yaml" hidden />
+        </div>
+        <p class="fineprint">
+          <span>No cookies, no tracking.</span>
+          <span class="hint"><kbd>Ctrl</kbd> <kbd>K</kbd></span>
+        </p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <dialog class="sheet" id="pdf-dialog" aria-labelledby="pdf-title">
+      <form class="sheet-body" novalidate>
+        <h2 id="pdf-title">Download as PDF</h2>
+        <p class="muted">These details go into the PDF only. They are not sent anywhere, and they are saved on this device only if you tick the box.</p>
+        <label class="field">Email <input name="email" type="email" autocomplete="email" /></label>
+        <label class="field">Phone <input name="phone" type="tel" autocomplete="tel" /></label>
+        <label class="field">Address <input name="address" autocomplete="street-address" placeholder="City, country is enough" /></label>
+        <label class="check"><input name="remember" type="checkbox" /> Remember on this device</label>
+        <p class="muted small">In the print window, pick <strong>Save as PDF</strong>. If a date or web address shows at the top of the page, turn off <strong>Headers and footers</strong>.</p>
+        <div class="sheet-actions">
+          <button class="btn subtle" type="button" data-forget hidden>Forget saved details</button>
+          <button class="btn" type="button" data-cancel>Cancel</button>
+          <button class="btn primary" type="submit">Create PDF</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="term" id="palette" aria-label="Terminal">
+      <div class="term-output" aria-live="polite"></div>
+      <form class="term-input">
+        <label for="command" aria-hidden="true">$</label>
+        <input id="command" name="command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" />
+      </form>
+    </dialog>
+
+    <section class="print-cv" id="print-cv" aria-hidden="true"></section>
+  </body>
+</html>

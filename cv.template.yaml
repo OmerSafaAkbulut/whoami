@@ -1,0 +1,95 @@
+# CV template for whoami.
+# Fill it in, then use "Upload your file" on the site to preview it,
+# or replace cv.yaml in your own fork.
+#
+# Format: JSON Resume (https://jsonresume.org/schema) plus a `training` list.
+# Dates: "YYYY", "YYYY-MM" or "YYYY-MM-DD". Leave endDate out for ongoing work.
+# Keep your phone number and home address out of this file. The PDF dialog
+# asks for them and they never leave your browser.
+
+basics:
+  name: Alex Example
+  label: Junior SOC analyst
+  status: Open to junior security roles
+  summary: >-
+    Two or three sentences on who you are, what you are good at
+    and what kind of role you want next.
+  email: alex@example.com
+  url: https://example.com
+  location:
+    city: Berlin
+    countryCode: DE
+  profiles:
+    - network: GitHub
+      username: alex-example
+      url: https://github.com/alex-example
+    - network: LinkedIn
+      username: alex-example
+      url: https://www.linkedin.com/in/alex-example
+
+work:
+  - name: Example Corp
+    position: Security Intern
+    location: Berlin (hybrid)
+    startDate: "2026-02"
+    endDate: "2026-08"
+    summary: Worked with the SOC team on alert triage.
+    highlights:
+      - Start with a verb and end with the result, with a number if you have one.
+      - Keep each bullet to one line in the PDF.
+    keywords: [Splunk, Linux]
+
+# Strongest first. The Projects filter and the PDF keep this order.
+projects:
+  - name: Log parser
+    description: A small tool that turns auth logs into a timeline.
+    startDate: "2026-01"
+    url: https://github.com/alex-example/log-parser
+    highlights:
+      - What it does and why someone would care.
+    keywords: [Python]
+
+education:
+  - institution: Example University
+    area: Computer Science
+    studyType: BSc
+    startDate: "2022-09"
+    endDate: "2026-06"
+    score: GPA 3.5/4.0
+    courses: [Computer Networks, Operating Systems]
+
+training:
+  - name: SOC Level 1
+    provider: TryHackMe
+    startDate: "2026-03"
+    summary: Path on alert triage, SIEM and incident response.
+    url: https://tryhackme.com
+
+certificates:
+  - name: Security+
+    issuer: CompTIA
+    date: "2026-05"
+
+awards:
+  - title: First place, student CTF
+    awarder: Example University
+    date: "2025-11"
+
+exams:
+  - name: IELTS Academic
+    organizer: British Council
+    date: "2025-06"
+    score: overall 7.5
+
+skills:
+  - name: Security
+    keywords: [SIEM, Wireshark, Incident response]
+  - name: Programming
+    keywords: [Python, Bash]
+
+languages:
+  - language: English
+    fluency: Native
+
+meta:
+  lastModified: "2026-12-14"

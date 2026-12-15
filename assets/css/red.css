@@ -1,0 +1,429 @@
+[data-mode='red'] {
+  color-scheme: dark;
+  --bg: #17120b;
+  --surface: #1c160d;
+  --ink: #ffb000;
+  --muted: #c08a1e;
+  --rule: #5a4317;
+  --rule-soft: #3a2c12;
+  --hover: #2a1f0f;
+  --accent: #ffb000;
+  --accent-ink: #17120b;
+  --focus: #ffd27a;
+  --live: #ff5a36;
+  --glow: rgb(255 176 0 / 0.35);
+  --font-text: var(--font-mono);
+  --font-display: 'VT323', var(--font-mono);
+  --tint: transparent;
+}
+
+[data-mode='red'] .for-blue {
+  display: none;
+}
+
+[data-mode='red'] .for-red,
+[data-mode='red'] .cmd {
+  display: inline;
+}
+
+[data-mode='red'] body {
+  font-size: 0.95rem;
+}
+
+[data-mode='red'] body::after {
+  content: '';
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%),
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+}
+
+[data-mode='red'] ::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+[data-mode='red'] .bar {
+  background: var(--bg);
+}
+
+[data-mode='red'] .nav a,
+[data-mode='red'] .mode,
+[data-mode='red'] .btn,
+[data-mode='red'] .chip,
+[data-mode='red'] :is(.links a, .links button),
+[data-mode='red'] .tags li,
+[data-mode='red'] .status,
+[data-mode='red'] .skill,
+[data-mode='red'] .log,
+[data-mode='red'] .template,
+[data-mode='red'] .field input,
+[data-mode='red'] dialog {
+  border-radius: 0;
+}
+
+[data-mode='red'] .mode,
+[data-mode='red'] .btn,
+[data-mode='red'] .chip,
+[data-mode='red'] :is(.links a, .links button),
+[data-mode='red'] .status,
+[data-mode='red'] .skill,
+[data-mode='red'] .field input {
+  background: transparent;
+}
+
+[data-mode='red'] .btn:hover,
+[data-mode='red'] .chip:hover,
+[data-mode='red'] :is(.links a, .links button):hover {
+  background: var(--hover);
+  border-color: var(--ink);
+}
+
+[data-mode='red'] .btn.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+[data-mode='red'] .live {
+  border-radius: 0;
+}
+
+/* Hero */
+
+[data-mode='red'] .kicker {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+[data-mode='red'] .name {
+  font-weight: 400;
+  font-size: clamp(3.3rem, 12.5vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-shadow: 0 0 18px var(--glow);
+}
+
+[data-mode='red'] .cursor {
+  display: inline-block;
+  width: 0.45em;
+  height: 0.78em;
+  margin-inline-start: 0.12em;
+  vertical-align: -0.04em;
+  background: currentColor;
+  box-shadow: 0 0 14px var(--glow);
+}
+
+[data-mode='red'] .label {
+  font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+[data-mode='red'] .label::before {
+  content: '# ';
+  color: var(--muted);
+}
+
+[data-mode='red'] .summary {
+  color: var(--muted);
+}
+
+[data-mode='red'] :is(.links a, .links button) {
+  text-transform: lowercase;
+}
+
+[data-mode='red'] :is(.links a, .links button)::before {
+  content: '[';
+  margin-inline-end: 0.35ch;
+  color: var(--muted);
+}
+
+[data-mode='red'] :is(.links a, .links button)::after {
+  content: ']';
+  margin-inline-start: 0.35ch;
+  color: var(--muted);
+}
+
+[data-mode='red'] .status {
+  border-style: dashed;
+}
+
+[data-mode='red'] .status-title {
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+
+[data-mode='red'] .status dt {
+  text-transform: lowercase;
+}
+
+[data-mode='red'] .status dt::after {
+  content: ':';
+}
+
+/* Sections */
+
+[data-mode='red'] .section-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  text-shadow: 0 0 10px var(--glow);
+}
+
+[data-mode='red'] .section-title .cmd:first-child {
+  color: var(--muted);
+}
+
+[data-mode='red'] .chip {
+  text-transform: lowercase;
+}
+
+[data-mode='red'] .chip .swatch {
+  display: none;
+}
+
+[data-mode='red'] .chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+[data-mode='red'] .chip[aria-pressed='true'] .n {
+  color: var(--bg);
+}
+
+/* Activity log as log lines */
+
+[data-mode='red'] .log {
+  border-style: dashed;
+  background: transparent;
+}
+
+[data-mode='red'] .log-head {
+  display: none;
+}
+
+[data-mode='red'] .row + .row {
+  border-top: 0;
+}
+
+[data-mode='red'] .line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.25ch;
+  row-gap: 0.1rem;
+  padding: 0.45rem 1rem;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+[data-mode='red'] summary.line:hover {
+  background: var(--hover);
+}
+
+[data-mode='red'] details[open] > summary.line {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+[data-mode='red'] .c-no {
+  display: none;
+}
+
+[data-mode='red'] .c-time {
+  order: 0;
+  color: var(--muted);
+  font-size: inherit;
+}
+
+[data-mode='red'] .c-time::before {
+  content: '[';
+}
+
+[data-mode='red'] .c-time::after {
+  content: ']';
+}
+
+[data-mode='red'] .c-time:empty {
+  display: none;
+}
+
+[data-mode='red'] .c-type {
+  order: 1;
+  min-width: 5.5ch;
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-mode='red'] .c-src {
+  order: 2;
+  font-weight: 400;
+  font-size: inherit;
+}
+
+[data-mode='red'] .c-info {
+  order: 3;
+  flex: 1 1 14rem;
+  font-weight: 600;
+}
+
+[data-mode='red'] .c-info::before {
+  content: ':: ';
+  color: var(--muted);
+  font-weight: 400;
+}
+
+[data-mode='red'] details[open] .c-time,
+[data-mode='red'] details[open] .c-info::before {
+  color: inherit;
+  opacity: 0.75;
+}
+
+[data-mode='red'] .row-body {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0.35rem 1rem 0.75rem 2ch;
+  padding: 0.25rem 0 0.25rem 2ch;
+  border-top: 0;
+  border-left: 1px solid var(--rule);
+}
+
+[data-mode='red'] .hex {
+  display: none;
+}
+
+[data-mode='red'] .highlights li {
+  padding-inline-start: 2ch;
+}
+
+[data-mode='red'] .highlights li::before {
+  content: '>';
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--muted);
+}
+
+[data-mode='red'] .tags li {
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+}
+
+[data-mode='red'] .tags li::before {
+  content: '#';
+}
+
+[data-mode='red'] .skill h3 {
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+[data-mode='red'] .skill h3::after {
+  content: '/';
+}
+
+[data-mode='red'] .skill .tags {
+  column-gap: 1.25ch;
+}
+
+[data-mode='red'] .skill .tags li {
+  color: var(--ink);
+}
+
+[data-mode='red'] .contact-lead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1;
+  text-shadow: 0 0 14px var(--glow);
+}
+
+[data-mode='red'] .contact-email .address::before {
+  content: '$ echo ';
+  color: var(--muted);
+  user-select: none;
+}
+
+[data-mode='red'] .contact-links a::before {
+  content: '> ';
+  color: var(--muted);
+}
+
+[data-mode='red'] .term {
+  border-color: var(--rule);
+  background: #0f0b06;
+  color: var(--ink);
+}
+
+[data-mode='red'] .term-input label {
+  color: var(--muted);
+}
+
+[data-mode='red'] dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+@media (max-width: 679px) {
+  [data-mode='red'] .line {
+    padding: 0.6rem 0.9rem;
+  }
+  [data-mode='red'] .c-info {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mode='red'] .name {
+    animation: flicker 1.1s steps(1, end) both;
+  }
+
+  [data-mode='red'] .cursor {
+    animation: blink 1.05s steps(1, end) infinite;
+  }
+
+  [data-mode='red'] .live::after {
+    animation-duration: 1.2s;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes flicker {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.2;
+  }
+  18% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.75;
+  }
+  44%,
+  100% {
+    opacity: 1;
+  }
+}
+
+[data-mode='red'] .c-src:empty {
+  display: none;
+}
