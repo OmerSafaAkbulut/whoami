@@ -119,7 +119,7 @@ export function buildPrintCv(cv, details = {}) {
       cv.skills.map((s) => h('p', {}, s.name && h('strong', { text: `${s.name}: ` }), s.keywords.join(', '))),
     ),
     section(
-      byType('training').length ? 'Certifications and Training' : 'Certifications',
+      [byType('certificate').length && 'Certifications', byType('training').length && 'Training'].filter(Boolean).join(' and '),
       learning.map((e) => line([e.title, e.org !== e.title && e.org].filter(Boolean).join(', '), e.summary, dateRange(e))),
     ),
     section('Awards', byType('award').map((e) => line([e.title, e.org].filter(Boolean).join(', '), e.summary, dateRange(e)))),
@@ -135,6 +135,15 @@ export function buildPrintCv(cv, details = {}) {
         h('p', { text: cv.languages.map((l) => (l.fluency ? `${l.language} (${l.fluency})` : l.language)).join(', ') }),
     ),
   ].filter(Boolean);
+}
+
+// The PDF uses static font files. Load them before printing so the browser does not fall back.
+function loadPrintFonts() {
+  if (!document.fonts?.load) return Promise.resolve();
+  const sample = 'Aa İı';
+  const fonts = ['400', '700', 'italic 400'].map((f) => document.fonts.load(`${f} 10pt "Red Hat Text Print"`, sample));
+  const timeout = new Promise((resolve) => setTimeout(resolve, 2000));
+  return Promise.race([Promise.all(fonts), timeout]).catch(() => {});
 }
 
 export function setupPrint(getCv) {
@@ -157,11 +166,12 @@ export function setupPrint(getCv) {
 
   const open = () => {
     if (!getCv()) return;
+    loadPrintFonts();
     fill();
     dialog.showModal();
   };
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     details = Object.fromEntries(FIELDS.map((name) => [name, form.elements[name].value.trim()]));
     if (remember.checked) {
@@ -172,6 +182,7 @@ export function setupPrint(getCv) {
       forgetSaved();
     }
     dialog.close();
+    await loadPrintFonts();
     requestAnimationFrame(() => window.print());
   });
   dialog.querySelector('[data-cancel]').addEventListener('click', () => dialog.close());

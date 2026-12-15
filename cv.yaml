@@ -1,5 +1,5 @@
 # Everything on the site and in the PDF comes from this file.
-# Format: JSON Resume (https://jsonresume.org/schema) plus a `training` list.
+# Format: JSON Resume (https://jsonresume.org/schema) plus `training`, `exams` and `learning` lists.
 # Dates: "YYYY", "YYYY-MM" or "YYYY-MM-DD". Leave endDate out for ongoing work.
 # Phone and home address do not go here. The PDF dialog asks for them.
 
@@ -12,8 +12,8 @@ basics:
     graduating in January 2027. At Beko I ran penetration tests on the
     company's own web applications and worked with AI-assisted pentesting
     tools. Before that I built a CI pipeline at Ford Otosan and trained deep
-    learning models at İTÜ UHUZAM. Strong in C and C++, and I care about code
-    that is clean and readable, not only working.
+    learning models at İTÜ UHUZAM. Strong in C and C++, and now training on
+    TryHackMe toward red team work.
   email: omersafaakbulut@gmail.com
   location:
     city: Istanbul
@@ -76,8 +76,8 @@ projects:
   - name: Social media platform
     entity: Yıldız Technical University
     description: >-
-      Managed a team of five for the Systems Analysis and Design course.
-      Communities, posts, following and profile pages.
+      Led a team of five for the Systems Analysis and Design course to build
+      a platform with communities, posts, following and profile pages.
     keywords: [Java Spring, Next.js, React, PostgreSQL]
   - name: Local AI agents
     entity: Personal project
@@ -104,17 +104,13 @@ education:
 
 training:
   - name: TryHackMe
-    summary: Hands-on security labs.
+    summary: Hands-on security labs, now on the Cyber Security 101 path.
   - name: Siber Vatan
-    summary: National cyber security training program run by the Turkish state (Türkiye Siber Vatan Programı).
+    summary: National cyber security training program run by the Turkish state.
 
 exams:
   - name: YKS university entrance exam
     score: ranked 3,156th nationally
-  - name: KPSS civil service exam
-    score: P3 78.61
-  - name: YDS English exam
-    score: 87.5 out of 100
 
 # What you are working on right now. Shown as a live list; leave it out to hide the section.
 learning:
@@ -137,7 +133,7 @@ languages:
   - language: Turkish
     fluency: Native
   - language: English
-    fluency: Advanced, YDS 87.5
+    fluency: Advanced, YDS 87.5 out of 100
 
 meta:
   lastModified: "2026-12-15"

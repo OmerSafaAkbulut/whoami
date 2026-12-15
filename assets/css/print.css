@@ -27,7 +27,7 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     color: #111;
-    font: 400 9.75pt/1.42 'Red Hat Text', Arial, Helvetica, sans-serif;
+    font: 400 9.75pt/1.42 'Red Hat Text Print', 'Red Hat Text', Arial, Helvetica, sans-serif;
     font-variant-numeric: tabular-nums;
   }
 
@@ -95,7 +95,7 @@
   }
 
   .print-cv .p-what {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .print-cv .p-date {
@@ -143,6 +143,6 @@
   }
 
   .print-cv strong {
-    font-weight: 600;
+    font-weight: 700;
   }
 }
