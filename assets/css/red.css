@@ -175,8 +175,19 @@
   text-shadow: 0 0 10px var(--glow);
 }
 
-[data-mode='red'] .section-title .cmd:first-child {
+[data-mode='red'] .section-title .num + .cmd {
   color: var(--muted);
+}
+
+[data-mode='red'] .section-title .num {
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--bg);
+  text-shadow: none;
+}
+
+[data-mode='red'] .section-title .caret {
+  display: inline;
 }
 
 [data-mode='red'] .now-item {
@@ -392,7 +403,7 @@
     animation: flicker 1.1s steps(1, end) both;
   }
 
-  [data-mode='red'] .cursor {
+  [data-mode='red'] :is(.cursor, .section-title .caret) {
     animation: blink 1.05s steps(1, end) infinite;
   }
 

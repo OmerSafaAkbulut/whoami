@@ -393,6 +393,22 @@ button {
   letter-spacing: -0.015em;
 }
 
+.section-title .num {
+  display: inline-block;
+  margin-inline-end: 0.65rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: 600 0.78rem / 1.35 var(--font-mono);
+  letter-spacing: 0.02em;
+  vertical-align: 0.25em;
+}
+
+.section-title .caret {
+  display: none;
+}
+
 .log-meta {
   color: var(--muted);
   font: 400 0.8rem var(--font-mono);

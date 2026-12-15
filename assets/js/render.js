@@ -236,6 +236,13 @@ function learningSection(cv) {
   );
 }
 
+function numberSections(main) {
+  main.querySelectorAll('.section-title').forEach((title, i) => {
+    title.prepend(h('span', { class: 'num', 'aria-hidden': 'true', text: String(i + 1).padStart(2, '0') }));
+    title.append(h('span', { class: 'caret', 'aria-hidden': 'true', text: '_' }));
+  });
+}
+
 function contactSection(cv) {
   const { email } = cv.basics;
   const links = contactLinks(cv.basics).filter((l) => !l.href.startsWith('mailto:'));
@@ -266,6 +273,7 @@ export function renderSite(cv) {
 
   const main = document.getElementById('main');
   main.replaceChildren(...[hero(cv), logSection(cv), skillsSection(cv), learningSection(cv), contactSection(cv)].filter(Boolean));
+  numberSections(main);
   main.classList.remove('is-loading');
 
   const source = safeUrl(cv.meta.source);
