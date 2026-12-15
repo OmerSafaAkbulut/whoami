@@ -42,7 +42,8 @@ function type(job) {
   const start = performance.now();
   const step = (now) => {
     if (!jobs.has(job)) return;
-    const shown = Math.ceil(count * Math.min(1, (now - start) / total));
+    // The frame time can be a little earlier than start, so clamp at zero.
+    const shown = Math.ceil(count * Math.min(1, Math.max(0, (now - start) / total)));
     if (fast || shown >= count) return finish(job);
     job.chars[job.shown - 1]?.classList.remove('at');
     for (let i = job.shown; i < shown; i += 1) job.chars[i].classList.add('on');
