@@ -52,10 +52,55 @@ function revealOnScroll() {
   for (const section of document.querySelectorAll('#main .section')) observer.observe(section);
 }
 
+let sections = [];
+let ticking = false;
+
+// The current section is the last one whose top has passed a third of the screen.
+// At the bottom of the page the short last sections never get there, so a section
+// the visitor jumped to, or else the last one, counts instead.
+function markCurrent() {
+  ticking = false;
+  const line = innerHeight / 3;
+  const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+  let current = null;
+  for (const entry of sections) if (entry.section.getBoundingClientRect().top <= line) current = entry;
+  if (atBottom && sections.length) {
+    const jumped = sections.find((entry) => `#${entry.section.id}` === location.hash);
+    current = jumped && jumped.section.getBoundingClientRect().top < innerHeight ? jumped : sections.at(-1);
+  }
+  for (const entry of sections) {
+    if (entry === current) entry.link.setAttribute('aria-current', 'location');
+    else entry.link.removeAttribute('aria-current');
+  }
+}
+
+function trackSections() {
+  sections = [];
+  for (const link of document.querySelectorAll('.nav a[href^="#"]')) {
+    const section = document.getElementById(link.hash.slice(1));
+    link.hidden = !section;
+    if (section) sections.push({ section, link });
+  }
+  markCurrent();
+}
+
+addEventListener(
+  'scroll',
+  () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(markCurrent);
+  },
+  { passive: true },
+);
+addEventListener('resize', markCurrent);
+addEventListener('hashchange', markCurrent);
+
 function show(cv, fileName = '') {
   state.cv = cv;
   renderSite(cv);
   revealOnScroll();
+  trackSections();
   banner.hidden = !fileName;
   banner.querySelector('[data-file]').textContent = fileName;
 }

@@ -175,7 +175,8 @@ button {
   white-space: nowrap;
 }
 
-.nav a:hover {
+.nav a:hover,
+.nav a[aria-current] {
   color: var(--ink);
   background: var(--hover);
 }
