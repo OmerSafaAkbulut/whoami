@@ -13,6 +13,7 @@ No framework, no build step, no tracking. Plain HTML, CSS and ES modules, served
 1. Fork this repository, or use it as a template.
 2. Replace `cv.yaml` with your own. [`cv.template.yaml`](cv.template.yaml) shows every field.
 3. In your fork, open **Settings → Pages**, pick **Deploy from a branch**, then `main` and `/ (root)`.
+4. Put your own name, description, address and profile links in the `<head>` and `<noscript>` of `index.html`, so search engines and link previews show you.
 
 You can also try your file without forking: open the site, choose **Use your file** at the bottom, and pick a YAML or JSON file. It is parsed in your browser and never uploaded.
 
