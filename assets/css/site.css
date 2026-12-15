@@ -109,6 +109,29 @@ button {
   margin-inline: auto;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tw-rest {
+  visibility: hidden;
+}
+
+/* The caret takes no width, so the text around it does not move. */
+.typing .tw-done::after {
+  content: '';
+  display: inline-block;
+  height: 1em;
+  margin-right: -2px;
+  border-left: 2px solid currentColor;
+  vertical-align: -0.12em;
+}
+
 .skip {
   position: absolute;
   z-index: 50;

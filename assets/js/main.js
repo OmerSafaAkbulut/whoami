@@ -4,6 +4,7 @@ import { setupMode } from './mode.js';
 import { setupPrint } from './print.js';
 import { setupPalette } from './palette.js';
 import { prefersReducedMotion } from './dom.js';
+import { typewrite } from './typewriter.js';
 
 const MAX_UPLOAD = 512 * 1024;
 const state = { own: null, cv: null };
@@ -101,6 +102,7 @@ function show(cv, fileName = '') {
   renderSite(cv);
   revealOnScroll();
   trackSections();
+  typewrite(document.getElementById('main'));
   banner.hidden = !fileName;
   banner.querySelector('[data-file]').textContent = fileName;
 }
