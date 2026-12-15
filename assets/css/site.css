@@ -118,18 +118,25 @@ button {
   white-space: nowrap;
 }
 
-.tw-rest {
+/* Typed text. Every character is laid out from the start and only becomes
+   visible, so nothing moves while it types. Kerning and ligatures are off so
+   the finished text takes exactly the same space as the typed one. */
+.tw-text {
+  font-kerning: none;
+  font-variant-ligatures: none;
+}
+
+.tw > span {
   visibility: hidden;
 }
 
-/* The caret takes no width, so the text around it does not move. */
-.typing .tw-done::after {
-  content: '';
-  display: inline-block;
-  height: 1em;
-  margin-right: -2px;
-  border-left: 2px solid currentColor;
-  vertical-align: -0.12em;
+.tw > .on {
+  visibility: visible;
+}
+
+/* The caret is a shadow, so it takes no space and cannot move a line break. */
+.tw > .at {
+  box-shadow: 2px 0 currentColor;
 }
 
 .skip {

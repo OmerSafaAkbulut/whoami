@@ -200,10 +200,8 @@
   content: '> ';
 }
 
-[data-mode='red'] .typing .tw-done::after {
-  margin-right: -0.5em;
-  border-left-width: 0.5em;
-  box-shadow: 0 0 10px var(--glow);
+[data-mode='red'] .tw > .at {
+  box-shadow: 0.5em 0 currentColor, 0.5em 0 10px var(--glow);
 }
 
 [data-mode='red'] .now-item {

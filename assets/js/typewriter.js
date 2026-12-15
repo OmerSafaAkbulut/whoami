@@ -14,34 +14,40 @@ let fastTimer;
 let lastY = 0;
 let lastTime = 0;
 
+function characters(text) {
+  if (!('Segmenter' in Intl)) return [...text];
+  return Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), (part) => part.segment);
+}
+
 function prepare(el) {
   const text = el.textContent;
-  const done = h('span', { class: 'tw-done', 'aria-hidden': 'true' });
-  const rest = h('span', { class: 'tw-rest', 'aria-hidden': 'true', text });
+  const chars = characters(text).map((c) => h('span', { text: c }));
+  el.classList.add('tw-text');
   // Screen readers get the whole text straight away.
-  el.replaceChildren(h('span', { class: 'sr-only', text }), done, rest);
-  return { el, text, done, rest, started: false };
+  el.replaceChildren(h('span', { class: 'sr-only', text }), h('span', { class: 'tw', 'aria-hidden': 'true' }, chars));
+  return { el, text, chars, shown: 0, started: false };
 }
 
 function finish(job) {
   if (!jobs.delete(job)) return;
   observer?.unobserve(job.el);
-  job.el.classList.remove('typing');
   job.el.textContent = job.text;
 }
 
 function type(job) {
   if (job.started) return;
   job.started = true;
-  const total = Math.min(job.text.length * MS_PER_CHAR, MAX_MS);
+  const count = job.chars.length;
+  const total = Math.min(count * MS_PER_CHAR, MAX_MS);
   const start = performance.now();
-  job.el.classList.add('typing');
   const step = (now) => {
     if (!jobs.has(job)) return;
-    const shown = Math.ceil(job.text.length * Math.min(1, (now - start) / total));
-    if (fast || shown >= job.text.length) return finish(job);
-    job.done.textContent = job.text.slice(0, shown);
-    job.rest.textContent = job.text.slice(shown);
+    const shown = Math.ceil(count * Math.min(1, (now - start) / total));
+    if (fast || shown >= count) return finish(job);
+    job.chars[job.shown - 1]?.classList.remove('at');
+    for (let i = job.shown; i < shown; i += 1) job.chars[i].classList.add('on');
+    job.chars[shown - 1]?.classList.add('at');
+    job.shown = shown;
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
