@@ -111,6 +111,8 @@ training:
 exams:
   - name: YKS university entrance exam
     score: ranked 3,156th nationally
+  - name: ALES graduate admission exam
+    score: 89.82 quantitative, ranked 902nd of 156,258
 
 # What you are working on right now. Shown as a live list; leave it out to hide the section.
 learning:
